@@ -1,0 +1,186 @@
+@font-face {
+    font-family: montserrat-bold;
+    src: url('./assets/fonts/Montserrat-SemiBold.ttf');
+    font-weight: 600;
+}
+@font-face {
+    font-family: montserrat-regular;
+    src: url('./assets/fonts/Montserrat-Regular.ttf');
+    font-weight: 400;
+}
+.montserrat-bold{
+    font-family: 'montserrat-bold', sans-serif;
+}
+.montserrat-regular{
+    font-family: 'montserrat-regular', sans-serif;
+}
+.auth-container{
+    background-image: url(./assets/images/auth-bg.png);
+    background-position: center center;
+    background-size: cover;
+}
+.bg-overlay{
+    background: linear-gradient(45deg, rgba(55, 140, 47, 0.7), rgba(0, 0, 0, 0.8));
+}
+.main-color{
+    color: #52a062;
+}
+.custom-btn{
+    background-color: #52a062;
+    color:white
+}
+.custom-btn:hover{
+    background-color: #3b8c2f;
+    color:white
+}
+.custom-input{
+    position: relative;
+}
+.custom-input input{
+    padding-left: 50px;
+    background-color: #f7f7f7;
+}
+
+.icon{
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    color: gray;
+}
+.eye-icon{
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    color: gray;
+    cursor: pointer;
+}
+.divider{
+    position: absolute;
+    width: 0.5px;
+    height: 30px;
+    top: 50%;
+    left: 40px;
+    transform: translateY(-50%);
+    background-color: gray;
+}
+
+ /* Navbar */
+.nav-item::after{
+    content: '';
+    width: 6px;
+    height: 6px;
+    background-color: red;
+    border-radius: 50%;
+    position: absolute;
+    top: 3px;
+    right: 3px;
+}
+
+
+/* header */
+.header-bg{
+    background-image: url('./assets/images/header-bg-svg.svg');
+    background-size: cover;
+    background-color: rgba(0, 146, 71, 1);  
+}
+.userName{
+    color: rgba(223, 224, 224, 1);
+}
+
+/* sidebar */
+.sidebar-container{
+    height: 100%;
+}
+.sidebar-container .ps-sidebar-container{
+    height: 100% !important;
+    background-color: rgba(31, 38, 62, 1);
+    border-top-right-radius: 58px;
+    border: none;
+}
+
+.sidebar-container .ps-sidebar-root{
+    border: none;
+    height: 100% !important;
+}
+.sidebar-container .ps-menu-button{
+    color: #fff !important;
+    transition: all 0.3s ease;
+}
+.sidebar-container .ps-menu-button:hover{
+    background-color: rgba(0, 146, 77, 0.1) !important;
+    border-left: 3px solid rgba(0, 146, 71, 1);
+}
+
+/* categories */
+.pointer{
+    cursor: pointer;
+}
+
+.search-input, .tag-input{
+    position: relative;
+    
+}
+.search-input .form-control{
+    padding-left: 35px;
+}
+.search-icon{
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    color: gray;
+    width: 12px;
+    z-index: 111;
+}
+.tag-icon{
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    color: gray;
+    width: 12px;
+    z-index: 111;
+}
+
+/* recipe banner */
+.banner-container{
+    background-color: rgba(240, 255, 239, 1);
+}
+.recipe{
+    color: rgba(0, 146, 71, 1);
+}
+
+/* add modal */
+.modal .input-group .form-control{
+    background-color: rgba(247, 247, 247, 1);
+    border: none; 
+}
+.table-img{
+    width: 56px;
+}
+
+/* add recipe  */
+.drag-file{
+    border: 2px dashed rgba(0, 146, 71, 1);
+    border-radius: 8px;
+    background-color: rgba(241, 255, 240, 1);
+}
+
+.not-found{
+    background-image: url('./assets/images/not-found-bg.png');
+    background-size: cover;
+    background-position: center center;
+}
+.favs{
+    position: relative;
+}
+.heart-icon{
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+/* *{
+    outline: 1px solid red;
+} */
