@@ -47,12 +47,12 @@ const password = watch("password");
     const formData = appendToFormData(data);
     try {
       const response = await AuthAPI.Register(formData);
-      console.log(response);
+      
       toast.success(response.data.message);
       navigate('/verify-account');
       
     } catch (error) {
-      console.log(error);
+      
       console.log(error.response?.data?.message || "Registration failed. Please try again.");
     }
   };

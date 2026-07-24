@@ -20,9 +20,9 @@ import Button from "react-bootstrap/Button";
 import DeleteConfirmation from "../../../Shared/components/DeleteConfirmation/DeleteConfirmation";
 import { useNavigate } from "react-router-dom";
 import Action from "../../../Shared/components/Action/Action";
-import { createFavs } from "../../../../api/modules/users";
+import { CreateFavorite } from "../../../../api/modules/favorites";
 import { imgBaseURL } from "../../../../api";
-import { Pagination } from "react-bootstrap";
+import  CustomPagination from "../../../Shared/components/Pagination/Pagination";
 
 export default function RecipesList() {
   const navigate = useNavigate();
@@ -45,7 +45,6 @@ export default function RecipesList() {
   const [totalPages, setTotalPages] = useState(0);
 
   // get recipes list
-
   const [recipesList, setRecipesList] = useState([]);
 
   const getRecipesList = async (page) => {
@@ -73,7 +72,7 @@ export default function RecipesList() {
   // add to favs
   const addToFavs = async (id) => {
     try {
-      const response = await createFavs({
+      const response = await CreateFavorite({
         recipeId: id,
       });
       console.log(response);
@@ -125,35 +124,35 @@ export default function RecipesList() {
       <div>
         <div className="container-fluid">
           <div className="row">
-          <div className="col-md-6">
-            <SearchInput
-              value={searchValue}
-              onChange={(e) => setSearchValue(e.target.value)}
-            />
-          </div>
-
-          <div className="col-md-2">
-            <InputGroup className="mb-3 tag-input ">
-              <FontAwesomeIcon className="tag-icon" icon={faAngleDown} />
-              <Form.Control
-                placeholder="Tag "
-                aria-label="tag"
-                aria-describedby="basic-addon1"
+            <div className="col-md-6">
+              <SearchInput
+                value={searchValue}
+                onChange={(e) => setSearchValue(e.target.value)}
               />
-            </InputGroup>
-          </div>
+            </div>
 
-          <div className="col-md-2">
-            <InputGroup className="mb-3 tag-input ">
-              <FontAwesomeIcon className="tag-icon" icon={faAngleDown} />
-              <Form.Control
-                placeholder="Category "
-                aria-label="category"
-                aria-describedby="basic-addon1"
-              />
-            </InputGroup>
+            <div className="col-md-2">
+              <InputGroup className="mb-3 tag-input ">
+                <FontAwesomeIcon className="tag-icon" icon={faAngleDown} />
+                <Form.Control
+                  placeholder="Tag "
+                  aria-label="tag"
+                  aria-describedby="basic-addon1"
+                />
+              </InputGroup>
+            </div>
+
+            <div className="col-md-2">
+              <InputGroup className="mb-3 tag-input ">
+                <FontAwesomeIcon className="tag-icon" icon={faAngleDown} />
+                <Form.Control
+                  placeholder="Category "
+                  aria-label="category"
+                  aria-describedby="basic-addon1"
+                />
+              </InputGroup>
+            </div>
           </div>
-        </div>
         </div>
       </div>
 
@@ -202,7 +201,6 @@ export default function RecipesList() {
                     }
                   />{" "}
                 </td>
-                
               </tr>
             ))}
           </tbody>
@@ -211,28 +209,11 @@ export default function RecipesList() {
         <NoData />
       )}
 
-      {/* pagination */}
-      <Pagination className="justify-content-center mt-4">
-        <Pagination.Prev
-          disabled={currentPage === 1}
-          onClick={() => setCurrentPage(currentPage - 1)}
-        />
-
-        {[...Array(totalPages)].map((_, index) => (
-          <Pagination.Item
-            key={index}
-            active={currentPage === index + 1}
-            onClick={() => setCurrentPage(index + 1)}
-          >
-            {index + 1}
-          </Pagination.Item>
-        ))}
-
-        <Pagination.Next
-          disabled={currentPage === totalPages}
-          onClick={() => setCurrentPage(currentPage + 1)}
-        />
-      </Pagination>
+      <CustomPagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={setCurrentPage}
+      />
     </>
   );
 }

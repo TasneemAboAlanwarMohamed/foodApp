@@ -10,6 +10,7 @@ import {
   faLockOpen,
   faRightFromBracket,
   faUserGroup,
+  faUtensils
 } from "@fortawesome/free-solid-svg-icons";
 import logo from "../../../../assets/images/3.png";
 import { useContext, useState } from "react";
@@ -79,7 +80,7 @@ export default function SidebarComponent() {
         <Sidebar collapsed={isCollapsed} className="h-100">
           <div className=" my-5">
             <img
-              className={`img-fluid`}
+              className={`img-fluid pointer`}
               src={logo}
               alt="sidebar-Logo"
               onClick={() => toggleCollapsed()}
@@ -108,7 +109,7 @@ export default function SidebarComponent() {
 
             <MenuItem
               component={<Link to="/dashboard/recipes" />}
-              icon={<FontAwesomeIcon icon={faKitchenSet} />}
+              icon={<FontAwesomeIcon icon={faUtensils} />}
             >
               {" "}
               Recipes{" "}

@@ -21,8 +21,6 @@ import ProtectedRoute from "./modules/Shared/components/ProtectedRoute/Protected
 
 function App() {
 
- 
-
   const routes = createBrowserRouter([
     {
       path: "",
@@ -75,7 +73,7 @@ function App() {
         transition={Bounce}
       />
     </>
-  );
+  )
 }
 
 export default App;

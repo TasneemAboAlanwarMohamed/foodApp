@@ -8,52 +8,59 @@ import { Modal } from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 import DeleteConfirmation from "../../../Shared/components/DeleteConfirmation/DeleteConfirmation";
 import { toast } from "react-toastify";
-import { deleteRecipe, getRecipes } from "../../../../api/modules/recipes";
+import { DeleteUser, GetUsers } from "../../../../api/modules/users";
+import CustomPagination from "../../../Shared/components/Pagination/Pagination";
 
 export default function UsersList() {
-
-  const [recipeName, setRecipeName] = useState("");
-   const [userId, setUserId] = useState(0);
+  const [usersList, setUsersList] = useState([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(0);
+  const pageSize = 10;
 
   // delete modal
-  const [show, setShow] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+  const [selectedItem, setSelectedItem] = useState(null);
 
-  const handleClose = () => setShow(false);
-  const handleShow = (recipe) => {
-    setUserId(recipe.id);
-    setRecipeName(recipe.name);
-    setShow(true);
+  const handleClose = () => setShowModal(false);
+
+  const handleDeleteClick = (item) => {
+    setSelectedItem(item);
+    setShowModal(true);
   };
 
   // get users list
-  const [usersList, setUsersList] = useState([]);
-
-  const getUserList = async () => {
+  const getUsersList = async () => {
     try {
-      const response = await getRecipes();
+      const response = await GetUsers({
+      pageNumber: currentPage,
+      pageSize,
+    });
+    console.log(response.data);
       setUsersList(response.data.data);
+      setTotalPages(response.data.totalNumberOfPages)
     } catch (error) {
-      console.log(error);
+      
       toast.error(`Failed to fetch users List. Please try again.`);
     }
   };
 
-   // delete user recipe
-    const DeleteUsersList = async () => {
-      try {
-        const respose = await deleteRecipe(userId);
-        setUsersList(usersList.filter((user) => user.id != userId));
-        handleClose();
-        toast.success(`${recipeName} deleted successfully 🎉`);
-      } catch (error) {
-        toast.error(`Failed to delete ${recipeName}. Please try again.`);
-      }
-    };
-  
+  // delete user
+  const deleteUser = async () => {
+    try {
+      const respose = await DeleteUser(selectedItem.id);
+      setUsersList(usersList.filter((user) => user.id != selectedItem.id));
+      handleClose();
+      toast.success(`${selectedItem.userName} deleted successfully 🎉`);
+    } catch (error) {
+      toast.error(error?.response?.data?.message || "Something went wrong");
+    }
+  };
 
   useEffect(() => {
-    getUserList();
-  }, []);
+    getUsersList();
+  }, [currentPage]);
+
+  
 
   return (
     <>
@@ -65,18 +72,13 @@ export default function UsersList() {
         imgUrl={headerImg}
       />
 
-      {/* delete modal */}
-      <Modal className="p-5" show={show} onHide={handleClose}>
-        <Modal.Header closeButton className="text-danger"></Modal.Header>
-        <Modal.Body className="text-center px-5 py-4 ">
-          <DeleteConfirmation deleteItem={"Recipe"} itemName={recipeName} />
-        </Modal.Body>
-        <Modal.Footer className="py-4">
-          <Button variant="outline-danger" onClick={DeleteUsersList}>
-            Delete this item
-          </Button>
-        </Modal.Footer>
-      </Modal>
+        <DeleteConfirmation
+                show={showModal}
+                onClose={handleClose}
+                onConfirm={deleteUser}
+                deleteItem={"User"}
+                itemName={selectedItem?.userName}
+            />
 
       <div className=" py-4 d-flex align-items-center justify-content-between  ">
         <div>
@@ -89,19 +91,19 @@ export default function UsersList() {
         <table className="table table-striped table-hover align-middle">
           <thead>
             <tr>
-              <th scope="col">Item Name</th>
+              <th scope="col">ID</th>
               <th scope="col">Image</th>
-              <th scope="col">Price</th>
-              <th scope="col">Description</th>
+              <th scope="col">User Name</th>
+              <th scope="col">Email</th>
               <th scope="col">Creation Date</th>
-              <th scope="col">Category</th>
+              <th scope="col">Phone Number</th>
               <th scope="col">Action</th>
             </tr>
           </thead>
           <tbody>
             {usersList.map((user) => (
               <tr key={user.id}>
-                <th scope="row">{user.name}</th>
+                <th scope="row">{user.id}</th>
                 <td>
                   {user.imagePath ? (
                     <img
@@ -113,10 +115,10 @@ export default function UsersList() {
                     <span>No Image</span>
                   )}
                 </td>
-                <td>{user.price}</td>
-                <td>{user.description}</td>
-                <td>{user.creationDate}</td>
-                <td>{user.category[0].name}</td>
+                <td>{user.userName}</td>
+                <td>{user.email}</td>
+                <td>{new Date(user?.creationDate).toLocaleDateString('en-GB')}</td>
+                <td>{user.phoneNumber}</td>
                 <td className="pointer">
                   <FontAwesomeIcon
                     icon={faPenToSquare}
@@ -124,7 +126,7 @@ export default function UsersList() {
                   />
 
                   <FontAwesomeIcon
-                    onClick={() => handleShow(user)}
+                    onClick={() => handleDeleteClick(user)}
                     icon={faTrash}
                     className="text-danger ms-2"
                   />
@@ -136,6 +138,12 @@ export default function UsersList() {
       ) : (
         <NoData />
       )}
+
+      <CustomPagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={setCurrentPage}
+            />
     </>
   );
 }

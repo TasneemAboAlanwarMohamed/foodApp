@@ -100,17 +100,13 @@ export default function CategoriesList() {
       />
 
       {/* delete modal */}
-      <Modal className="p-5" show={show} onHide={handleClose} centered>
-        <Modal.Header closeButton className="text-danger"></Modal.Header>
-        <Modal.Body className="text-center px-5 py-4 ">
-          <DeleteConfirmation deleteItem={"Category"} itemName={categoryName} />
-        </Modal.Body>
-        <Modal.Footer className="py-4">
-          <Button variant="outline-danger" onClick={deleteCategory}>
-            Delete this item
-          </Button>
-        </Modal.Footer>
-      </Modal>
+      <DeleteConfirmation
+        show={show}
+        onClose={handleClose}
+        onConfirm={deleteCategory}
+        deleteItem={"Category"}
+        itemName={categoryName}
+      />
 
       {/* add modal */}
       <Modal

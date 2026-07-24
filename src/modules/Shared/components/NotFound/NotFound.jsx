@@ -1,8 +1,10 @@
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import logo from "../../../../assets/images/logo.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useNavigate } from "react-router-dom";
 
 export default function NotFound() {
+  const navigate = useNavigate();
   return (
     <>
       <div className="not-found  vh-100">
@@ -21,7 +23,9 @@ export default function NotFound() {
         </div>
 
         <div>
-          <button className="btn btn-success px-5 py-2 fw-bold mt-5 ms-5">
+          <button 
+          onClick={() => navigate(-1)}
+          className="btn btn-success px-5 py-2 fw-bold mt-5 ms-5">
             <FontAwesomeIcon className="me-2" icon={faArrowLeft} />
             Back To Home</button>
         </div>

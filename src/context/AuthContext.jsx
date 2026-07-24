@@ -8,9 +8,12 @@ export default function AuthContextProvider(props) {
 
   const saveLoginData = () => {
     const encodedToken = localStorage.getItem('token');
-    const decodedToken = jwtDecode(encodedToken);
+    
+   if(encodedToken){
+     const decodedToken = jwtDecode(encodedToken);
     setLoginData(decodedToken);
   
+   }
   }
 
   useEffect(() => {
@@ -21,7 +24,7 @@ export default function AuthContextProvider(props) {
 
   return <AuthContext.Provider value={{saveLoginData, loginData, setLoginData}}>
 
-    {props.children};
+    {props.children}
   </AuthContext.Provider>
   
 

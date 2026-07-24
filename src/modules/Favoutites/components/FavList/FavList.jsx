@@ -6,7 +6,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Button, Form, InputGroup, Modal } from "react-bootstrap";
 import { faHeart } from "@fortawesome/free-solid-svg-icons";
 import { useEffect, useState } from "react";
-import { deleteFav, getFavs } from "../../../../api/modules/users";
+import { DeleteFavorite, GetFavorites } from "../../../../api/modules/favorites";
 import NoData from "../../../Shared/components/NoData/NoData";
 import { imgBaseURL } from "../../../../api";
 import { toast } from "react-toastify";
@@ -28,31 +28,31 @@ export default function FavList() {
 
   const [favsList, setFavsList] = useState([]);
 
-  const getList = async (data) => {
+  const getFavs = async (data) => {
     try {
-      const response = await getFavs();
+      const response = await GetFavorites();
       setFavsList(response.data.data)
     
     } catch (error) {
-      console.log(error);
+      toast.error('something went wrong!')
       
     }
   }
 
   const deleteFavorite = async (id) => {
     try {
-      const response = await deleteFav(id);
+      const response = await DeleteFavorite(id);
       handleClose();
       setFavsList(favsList.filter((fav) => fav.id != id));
       toast.success('item deleted successfully');
-      
+    
     } catch (error) {
        toast.error('failed to delete item!')
     }
   }
 
   useEffect(() => {
-    getList();
+    getFavs();
   }, []);
 
     // filtration

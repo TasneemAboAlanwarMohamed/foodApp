@@ -195,7 +195,7 @@ export default function RecipeData() {
   const { id } = useParams();
   const isEdit = !!id;
 
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(isEdit);
   const [categories, setCategories] = useState([]);
   const [tagsList, setTagsList] = useState([]);
 
